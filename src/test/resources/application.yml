@@ -1,37 +1,11 @@
 spring:
   cloud:
     function:
-      definition: consumer1;consumer2;consumer3
+      definition: producer;consumer
 
     stream:
       bindings:
-        consumer1-in-0:
-          binder: solace
-          destination: topic1
-          group: test_group
-        producer1:
-          binder: solace
-          destination: topic1
-        consumer2-in-0:
-          binder: solace
-          destination: topic2
-          group: test_group
-        producer2:
-          binder: solace
-          destination: topic2
-        consumer3-in-0:
-          binder: solace
-          destination: topic3
-          group: test_group
-        producer3:
-          binder: solace
-          destination: topic3
-
-solace:
-  java:
-    # host: will bet set dynamically by test
-    msgVpn: default
-    clientUsername: test
-    clientPassword: test
-    connectRetries: -1
-    reconnectRetries: -1
+        producer-out-0:
+          destination: topic
+        consumer-in-0:
+          destination: topic
